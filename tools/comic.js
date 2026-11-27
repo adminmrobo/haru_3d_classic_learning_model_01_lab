@@ -10,7 +10,7 @@ function comicScene(si,f,T){const n=COMIC.img.length,last=si===n-1,k=last?ease(M
   c.fillStyle=C.bg;c.fillRect(0,0,W,H);
   let pw=W-28,ph=pw*9/16;if(ph>H-28){ph=H-28;pw=ph*16/9}const px=(W-pw)/2,py=(H-ph)/2;
   c.save();c.beginPath();c.rect(px,py,pw,ph);c.clip();c.fillStyle="#fff";c.fillRect(px,py,pw,ph);
-  if(src.complete&&src.naturalWidth){const pan=ok?0:[[-.06,-.04],[.06,-.02],[-.04,.05],[.0,.0]][si%4],z=(ok?1:1.22)+(REDUCE?0:.04*f)+k*1.1,
+  if(src.complete&&src.naturalWidth){const pan=ok?[0,0]:[[-.06,-.04],[.06,-.02],[-.04,.05],[.0,.0]][si%4],z=(ok?1:1.22)+(REDUCE?0:.04*f)+k*1.1,
       dw=pw*z,dh=ph*z,dx=px+(pw-dw)/2+pan[0]*pw*(1-k),dy=py+(ph-dh)/2+pan[1]*ph*(1-k);c.globalAlpha=1-k*.75;c.drawImage(src,dx,dy,dw,dh);c.globalAlpha=1}
   if(!ok){const fs=Math.min(64,ph*.2);(COMIC.faces[si]||[]).forEach((key,i)=>{const fx=px+18+fs/2+i*(fs+10),fy=py+ph-18-fs/2,fi=FACEIMG[key];c.globalAlpha=1-k;c.save();c.beginPath();c.arc(fx,fy,fs/2,0,7);c.closePath();c.fillStyle="#fff";c.fill();if(fi.complete&&fi.naturalWidth){c.clip();c.drawImage(fi,fx-fs/2,fy-fs/2,fs,fs)}c.restore();c.strokeStyle=FACECOL(key);c.lineWidth=3;c.beginPath();c.arc(fx,fy,fs/2,0,7);c.stroke();c.globalAlpha=1})}
   if(k>0){/* 좌표 격자가 자라나는 전환 — 세 축 끝에 X1 · X2 · X3 */const vx=W/2,vy=py+ph*.42;c.lineWidth=1.2;

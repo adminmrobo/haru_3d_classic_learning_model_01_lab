@@ -386,7 +386,7 @@ const EXP=[["happy", "jup_proud", "sparkle", "fly_think"], ["happy", "sparkle", 
 /* 3D가 그려지지 않는 환경을 위한 한 줄 글 */
 const ALT=["좌표 방에 하숙집 400채가 (x1 면적, x2 방 수, x3 연식) 점으로 찍혀 있고, 축 끝에 X1 · X2 · X3가 있습니다. 결과: 평면 R² 0.862, 로지스틱 0.880, 나무 하나 0.850 → 숲 0.910.","장부 한 줄 (121, 4, 11, 가격 303)이 공간의 점 하나가 됩니다. 가격 y는 점의 색입니다.","방 수 x2 대신 위쪽 축에 가격 y를 올립니다. 바닥은 면적 x1과 연식 x3. 면적과 방 수의 상관이 높습니다.","평면 ŷ = 2.268·x1 − 4.151·x3 + 109.385. 처음 보는 100채의 잔차 막대, MSE 1,374(평평한 바닥 10,032), R² 0.862.","S자 언덕(비쌀 확률)과 기준 판. 기준 0.5에서 맞힌 비율 0.880, 기준 0.3이면 40채, 0.7이면 25채를 비싸다고 부릅니다.","질문 두 개(면적 123.5, 연식 9.5 · 24.5)로 나눈 상자 4개는 처음 보는 집 0.890, 끝까지 늘린 상자 51개는 학습 0.997 · 처음 보는 집 0.850.","나무 세 그루의 상자가 서로 다르고(0.830~0.910), 100그루 투표는 0.910. 나무 수 1·3·10·30·100에서 0.850 → 0.910.","연표: 1805 최소제곱(르장드르), 1958 로지스틱 회귀(콕스), 1984 CART, 2001 랜덤포레스트(브라이먼).","결과 표: 평면 R² 0.862 · MSE 1,374, 세 특성 MSE 1,360, 로지스틱 0.880, 질문 두 개 0.890, 끝까지 0.850, 숲 0.910.","특성 x 셋이면 공간, 정답 y가 붙으면 지도학습. 정답 붙은 장부와 처음 보는 집으로 확인하기가 필요합니다."];
 
-const COMIC={"img": [null, null, null, null], "faces": [["f_haru", "f_x1", "f_x2", "f_x3"], ["f_jup", "f_fly"], ["f_haru"], ["f_fly", "f_x1", "f_x2", "f_x3"]], "alt": "만화 4장: 2층 실험실의 새 이름표 X1·X2·X3와 실루엣 세 식구, 하숙집 장부를 펼친 주판봇과 갸웃하는 초파리, 이름표와 장부 열 이름 x1·x2·x3를 번갈아 보다 눈이 반짝이는 하루, 세 식구가 빨강·초록·파랑 축을 하나씩 들고 서자 바닥에 좌표 격자가 자라나는 장면."},COMIC_BASE='images/comic/',COVER_SRC='images/cover.webp';
+const COMIC={"img": ["c1_lockers", "c2_ledger", "c3_idea", "c4_axes"], "faces": [["f_haru", "f_x1", "f_x2", "f_x3"], ["f_jup", "f_fly"], ["f_haru"], ["f_fly", "f_x1", "f_x2", "f_x3"]], "alt": "만화 4장: 2층 실험실의 새 이름표 X1·X2·X3와 실루엣 세 식구, 하숙집 장부를 펼친 주판봇과 갸웃하는 초파리, 이름표와 장부 열 이름 x1·x2·x3를 번갈아 보다 눈이 반짝이는 하루, 세 식구가 빨강·초록·파랑 축을 하나씩 들고 서자 바닥에 좌표 격자가 자라나는 장면."},COMIC_BASE='images/comic/',COVER_SRC='images/cover.webp';
 /* ---------- 0번 파트: 만화로 보는 상황 ----------
    images/comic/<이름>.webp 가 있으면(빌드할 때 확인) 그 그림을, 없으면 표지를 천천히 옮겨 가며 보여 준다.
    그림이 없을 때는 그 장에 나오는 식구 얼굴(캐릭터 팩)을 아래에 띄운다.
@@ -399,7 +399,7 @@ function comicScene(si,f,T){const n=COMIC.img.length,last=si===n-1,k=last?ease(M
   c.fillStyle=C.bg;c.fillRect(0,0,W,H);
   let pw=W-28,ph=pw*9/16;if(ph>H-28){ph=H-28;pw=ph*16/9}const px=(W-pw)/2,py=(H-ph)/2;
   c.save();c.beginPath();c.rect(px,py,pw,ph);c.clip();c.fillStyle="#fff";c.fillRect(px,py,pw,ph);
-  if(src.complete&&src.naturalWidth){const pan=ok?0:[[-.06,-.04],[.06,-.02],[-.04,.05],[.0,.0]][si%4],z=(ok?1:1.22)+(REDUCE?0:.04*f)+k*1.1,
+  if(src.complete&&src.naturalWidth){const pan=ok?[0,0]:[[-.06,-.04],[.06,-.02],[-.04,.05],[.0,.0]][si%4],z=(ok?1:1.22)+(REDUCE?0:.04*f)+k*1.1,
       dw=pw*z,dh=ph*z,dx=px+(pw-dw)/2+pan[0]*pw*(1-k),dy=py+(ph-dh)/2+pan[1]*ph*(1-k);c.globalAlpha=1-k*.75;c.drawImage(src,dx,dy,dw,dh);c.globalAlpha=1}
   if(!ok){const fs=Math.min(64,ph*.2);(COMIC.faces[si]||[]).forEach((key,i)=>{const fx=px+18+fs/2+i*(fs+10),fy=py+ph-18-fs/2,fi=FACEIMG[key];c.globalAlpha=1-k;c.save();c.beginPath();c.arc(fx,fy,fs/2,0,7);c.closePath();c.fillStyle="#fff";c.fill();if(fi.complete&&fi.naturalWidth){c.clip();c.drawImage(fi,fx-fs/2,fy-fs/2,fs,fs)}c.restore();c.strokeStyle=FACECOL(key);c.lineWidth=3;c.beginPath();c.arc(fx,fy,fs/2,0,7);c.stroke();c.globalAlpha=1})}
   if(k>0){/* 좌표 격자가 자라나는 전환 — 세 축 끝에 X1 · X2 · X3 */const vx=W/2,vy=py+ph*.42;c.lineWidth=1.2;
